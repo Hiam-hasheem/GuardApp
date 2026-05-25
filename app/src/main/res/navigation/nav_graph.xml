@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.motionsensor.HomeFragment"
+        android:label="Guard"/>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.motionsensor.SettingsFragment"
+        android:label="Settings"/>
+
+    <fragment
+        android:id="@+id/fakeCallFragment"
+        android:name="com.example.motionsensor.FakeCallFragment"
+        android:label="Fake Call"/>
+
+</navigation>

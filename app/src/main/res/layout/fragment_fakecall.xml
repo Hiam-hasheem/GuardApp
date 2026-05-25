@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0F172A">
+
+    <!-- SETUP SCREEN -->
+    <ScrollView
+        android:id="@+id/layoutSetup"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fake Call"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:gravity="center"
+                android:paddingTop="16dp"
+                android:paddingBottom="24dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="CALLER DETAILS"
+                android:textColor="#2563EB"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:paddingBottom="8dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#1E293B"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Caller name"
+                    android:textColor="#94A3B8"
+                    android:textSize="13sp"
+                    android:paddingBottom="4dp"/>
+
+                <EditText
+                    android:id="@+id/etCallerName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="e.g. Mom"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#475569"
+                    android:background="#0F172A"
+                    android:padding="10dp"
+                    android:imeOptions="actionNext"
+                    android:inputType="textPersonName"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Caller number"
+                    android:textColor="#94A3B8"
+                    android:textSize="13sp"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="4dp"/>
+
+                <EditText
+                    android:id="@+id/etCallerNumber"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="e.g. +1 234 567 8900"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#475569"
+                    android:background="#0F172A"
+                    android:padding="10dp"
+                    android:imeOptions="actionNext"
+                    android:inputType="phone"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Delay (seconds)"
+                    android:textColor="#94A3B8"
+                    android:textSize="13sp"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="4dp"/>
+
+                <EditText
+                    android:id="@+id/etDelay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="e.g. 5"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#475569"
+                    android:background="#0F172A"
+                    android:padding="10dp"
+                    android:imeOptions="actionDone"
+                    android:inputType="number"/>
+
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnFakeCall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Start Fake Call"
+                android:backgroundTint="#2563EB"
+                android:textColor="#FFFFFF"/>
+
+            <TextView
+                android:id="@+id/tvCallStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#94A3B8"
+                android:textSize="13sp"
+                android:gravity="center"
+                android:paddingTop="12dp"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- INCOMING CALL FULLSCREEN (hidden by default) -->
+    <LinearLayout
+        android:id="@+id/layoutIncoming"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#0F172A"
+        android:gravity="center"
+        android:visibility="gone"
+        android:padding="32dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Incoming call..."
+            android:textColor="#94A3B8"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:paddingBottom="24dp"/>
+
+        <!-- Avatar circle -->
+        <TextView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:id="@+id/tvAvatar"
+            android:text="M"
+            android:textSize="40sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            android:background="#2563EB"
+            android:layout_marginBottom="24dp"/>
+
+        <TextView
+            android:id="@+id/tvCallerName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mom"
+            android:textColor="#FFFFFF"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:paddingBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvCallerNumber"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="+1 234 567 8900"
+            android:textColor="#94A3B8"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:paddingBottom="80dp"/>
+
+        <!-- Answer / Decline buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <Button
+                    android:id="@+id/btnDecline"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:text="X"
+                    android:textSize="22sp"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#DC2626"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Decline"
+                    android:textColor="#94A3B8"
+                    android:textSize="13sp"
+                    android:paddingTop="8dp"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <Button
+                    android:id="@+id/btnAnswer"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:text="✓"
+                    android:textSize="22sp"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#16A34A"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Answer"
+                    android:textColor="#94A3B8"
+                    android:textSize="13sp"
+                    android:paddingTop="8dp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ACTIVE CALL SCREEN (shown after answering) -->
+    <LinearLayout
+        android:id="@+id/layoutActiveCall"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#0F172A"
+        android:gravity="center"
+        android:visibility="gone"
+        android:padding="32dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="On a call"
+            android:textColor="#16A34A"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:paddingBottom="24dp"/>
+
+        <TextView
+            android:id="@+id/tvActiveCallerName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mom"
+            android:textColor="#FFFFFF"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:paddingBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvCallDuration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="00:00"
+            android:textColor="#94A3B8"
+            android:textSize="18sp"
+            android:gravity="center"
+            android:paddingBottom="80dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/btnEndCall"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:text="X"
+                android:textSize="22sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#DC2626"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="End call"
+                android:textColor="#94A3B8"
+                android:textSize="13sp"
+                android:paddingTop="8dp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
